@@ -276,6 +276,47 @@ span.highlight {
   margin: 0 0 20px;
 }
 
+.blog-content ol,
+.blog-content ul {
+  color: #252b33;
+  font-size: 17px;
+  line-height: 1.72;
+  margin: 0 0 22px;
+  padding-left: 24px;
+}
+
+.blog-content li {
+  margin-bottom: 10px;
+}
+
+.blog-content li:last-child {
+  margin-bottom: 0;
+}
+
+.blog-content table {
+  border-collapse: collapse;
+  color: #252b33;
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 26px 0 28px;
+  width: 100%;
+}
+
+.blog-content th,
+.blog-content td {
+  border-bottom: 1px solid #e4dbcf;
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.blog-content thead th {
+  background: #f3eee5;
+  border-bottom: 2px solid #d5c7b5;
+  color: #171b20;
+  font-weight: 700;
+}
+
 .tamil-kural {
   background: #f3eee5;
   border-left: 4px solid #9a6338;
