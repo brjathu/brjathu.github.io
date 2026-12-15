@@ -386,7 +386,7 @@ span.highlight {
   padding: 18px 18px 14px;
 }
 
-.blog-figure svg {
+.blog-figure > svg {
   display: block;
   height: auto;
   width: 100%;
@@ -494,7 +494,7 @@ span.highlight {
     padding: 14px;
   }
 
-  .blog-figure svg {
+  .blog-figure > svg {
     min-width: 560px;
   }
 }
