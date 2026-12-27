@@ -1,35 +1,14 @@
 (() => {
   'use strict';
 
-  const COLLECTIONS = [
-    {
-      slug: 'nyc26',
-      label: 'NYC26',
-      photos: [
-        { id: 'NYC_26-01', thumb: 'photos/nyc_26/grid/NYC_26-01.webp', full: 'photos/nyc_26/full/NYC_26-01.webp', width: 2400, height: 1141 },
-        { id: 'NYC_26-02', thumb: 'photos/nyc_26/grid/NYC_26-02.webp', full: 'photos/nyc_26/full/NYC_26-02.webp', width: 2400, height: 1670 },
-        { id: 'NYC_26-03', thumb: 'photos/nyc_26/grid/NYC_26-03.webp', full: 'photos/nyc_26/full/NYC_26-03.webp', width: 2400, height: 1600 },
-        { id: 'NYC_26-04', thumb: 'photos/nyc_26/grid/NYC_26-04.webp', full: 'photos/nyc_26/full/NYC_26-04.webp', width: 2400, height: 1723 },
-        { id: 'NYC_26-05', thumb: 'photos/nyc_26/grid/NYC_26-05.webp', full: 'photos/nyc_26/full/NYC_26-05.webp', width: 2400, height: 2308 },
-        { id: 'NYC_26-06', thumb: 'photos/nyc_26/grid/NYC_26-06.webp', full: 'photos/nyc_26/full/NYC_26-06.webp', width: 1548, height: 2400 },
-        { id: 'NYC_26-07', thumb: 'photos/nyc_26/grid/NYC_26-07.webp', full: 'photos/nyc_26/full/NYC_26-07.webp', width: 2400, height: 1587 },
-        { id: 'NYC_26-08', thumb: 'photos/nyc_26/grid/NYC_26-08.webp', full: 'photos/nyc_26/full/NYC_26-08.webp', width: 2400, height: 1662 },
-        { id: 'NYC_26-09', thumb: 'photos/nyc_26/grid/NYC_26-09.webp', full: 'photos/nyc_26/full/NYC_26-09.webp', width: 2400, height: 1920 },
-        { id: 'NYC_26-10', thumb: 'photos/nyc_26/grid/NYC_26-10.webp', full: 'photos/nyc_26/full/NYC_26-10.webp', width: 1600, height: 2400 },
-        { id: 'NYC_26-11', thumb: 'photos/nyc_26/grid/NYC_26-11.webp', full: 'photos/nyc_26/full/NYC_26-11.webp', width: 1324, height: 2400 },
-        { id: 'NYC_26-12', thumb: 'photos/nyc_26/grid/NYC_26-12.webp', full: 'photos/nyc_26/full/NYC_26-12.webp', width: 1600, height: 2400 },
-        { id: 'NYC_26-13', thumb: 'photos/nyc_26/grid/NYC_26-13.webp', full: 'photos/nyc_26/full/NYC_26-13.webp', width: 1821, height: 2400 },
-        { id: 'NYC_26-14', thumb: 'photos/nyc_26/grid/NYC_26-14.webp', full: 'photos/nyc_26/full/NYC_26-14.webp', width: 2400, height: 1809 },
-        { id: 'NYC_26-15', thumb: 'photos/nyc_26/grid/NYC_26-15.webp', full: 'photos/nyc_26/full/NYC_26-15.webp', width: 1853, height: 1300 },
-        { id: 'NYC_26-16', thumb: 'photos/nyc_26/grid/NYC_26-16.webp', full: 'photos/nyc_26/full/NYC_26-16.webp', width: 2400, height: 1963 },
-        { id: 'NYC_26-17', thumb: 'photos/nyc_26/grid/NYC_26-17.webp', full: 'photos/nyc_26/full/NYC_26-17.webp', width: 2400, height: 1600 },
-        { id: 'NYC_26-18', thumb: 'photos/nyc_26/grid/NYC_26-18.webp', full: 'photos/nyc_26/full/NYC_26-18.webp', width: 2400, height: 1622 },
-        { id: 'NYC_26-19', thumb: 'photos/nyc_26/grid/NYC_26-19.webp', full: 'photos/nyc_26/full/NYC_26-19.webp', width: 2400, height: 1600 }
-      ]
-    }
-  ];
+  const COLLECTIONS = Array.isArray(window.EARTH616_COLLECTIONS)
+    ? window.EARTH616_COLLECTIONS
+    : [];
+
+  if (!COLLECTIONS.length) return;
 
   const header = document.getElementById('site-header');
+  const siteTitle = document.getElementById('site-title');
   const desktopNav = document.getElementById('site-nav');
   const mobileNav = document.getElementById('mobile-menu');
   const menuToggle = document.getElementById('menu-toggle');
@@ -60,6 +39,12 @@
     return COLLECTIONS.find((c) => c.slug === slug) || COLLECTIONS[0];
   }
 
+  function setPageTitle(col) {
+    document.title = col.slug === COLLECTIONS[0].slug
+      ? 'Earth 616'
+      : `${col.label} — Earth 616`;
+  }
+
   function updateUrlParams(updates, push = false) {
     const url = new URL(window.location.href);
     Object.entries(updates).forEach(([key, value]) => {
@@ -77,40 +62,71 @@
     }
   }
 
+  function switchCollection(col, pushHistory = true) {
+    if (col.slug === activeCollection.slug) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (activeLightboxIndex !== -1) {
+      closeLightbox(false);
+    }
+    activeCollection = col;
+    updateUrlParams(
+      {
+        album: col.slug === COLLECTIONS[0].slug ? null : col.slug,
+        itemId: null
+      },
+      pushHistory
+    );
+    setPageTitle(col);
+    buildNavigation();
+    renderGallery(true);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    header.classList.remove('is-hidden');
+  }
+
+  if (siteTitle) {
+    siteTitle.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (document.body.classList.contains('menu-open')) {
+        setMobileMenu(false);
+      }
+      switchCollection(COLLECTIONS[0], true);
+    });
+  }
+
   /* Navigation */
   function buildNavigation() {
     const buildLinks = (container, isMobile) => {
       container.innerHTML = '';
       COLLECTIONS.forEach((col) => {
         const a = document.createElement('a');
-        a.href = col.slug === COLLECTIONS[0].slug ? 'photos.html' : `photos.html?album=${encodeURIComponent(col.slug)}`;
+        a.href =
+          col.slug === COLLECTIONS[0].slug
+            ? 'photos.html'
+            : `photos.html?album=${encodeURIComponent(col.slug)}`;
         a.className = 'nav-link' + (col.slug === activeCollection.slug ? ' is-active' : '');
         a.textContent = col.label;
         a.addEventListener('click', (e) => {
           e.preventDefault();
           if (isMobile) setMobileMenu(false);
-          if (col.slug !== activeCollection.slug) {
-            activeCollection = col;
-            updateUrlParams({
-              album: col.slug === COLLECTIONS[0].slug ? null : col.slug,
-              itemId: null
-            }, true);
-            document.title = `${col.label} — Earth 616`;
-            buildNavigation();
-            renderGallery(true);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          } else {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
+          switchCollection(col, true);
         });
         container.appendChild(a);
       });
 
-      const homeLink = document.createElement('a');
-      homeLink.href = 'index.html';
-      homeLink.className = 'nav-link';
-      homeLink.textContent = 'Home';
-      container.appendChild(homeLink);
+      if (isMobile) {
+        const divider = document.createElement('div');
+        divider.className = 'mobile-menu-divider';
+        divider.setAttribute('aria-hidden', 'true');
+        container.appendChild(divider);
+
+        const homeLink = document.createElement('a');
+        homeLink.href = 'index.html';
+        homeLink.className = 'nav-link';
+        homeLink.textContent = 'Home';
+        container.appendChild(homeLink);
+      }
     };
 
     buildLinks(desktopNav, false);
@@ -140,7 +156,7 @@
     window.requestAnimationFrame(() => {
       const y = window.scrollY;
       const menuOpen = document.body.classList.contains('menu-open');
-      if (menuOpen || y <= 112) {
+      if (menuOpen || y <= 120) {
         header.classList.remove('is-hidden');
       } else if (y > lastScrollY + 6) {
         header.classList.add('is-hidden');
@@ -163,7 +179,11 @@
 
     const link = document.createElement('a');
     link.className = 'gallery-item-link';
-    link.href = `?itemId=${encodeURIComponent(photo.id)}`;
+    const albumPart =
+      activeCollection.slug === COLLECTIONS[0].slug
+        ? ''
+        : `album=${encodeURIComponent(activeCollection.slug)}&`;
+    link.href = `?${albumPart}itemId=${encodeURIComponent(photo.id)}`;
     link.setAttribute('aria-label', `View photograph ${photo.id}`);
     link.addEventListener('click', (e) => {
       e.preventDefault();
@@ -218,7 +238,6 @@
 
     const figures = [];
     activeCollection.photos.forEach((photo, index) => {
-      // Pick the shortest column so rows stay balanced & reading order flows left-to-right
       let targetCol = 0;
       for (let c = 1; c < colsCount; c++) {
         if (colHeights[c] < colHeights[targetCol]) {
@@ -243,13 +262,13 @@
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           const el = entry.target;
-          el.style.transitionDelay = `${Math.min(batchOrder * 55, 220)}ms`;
+          el.style.transitionDelay = `${Math.min(batchOrder * 50, 200)}ms`;
           batchOrder++;
           el.classList.add('is-visible');
           observer.unobserve(el);
         });
       },
-      { rootMargin: '0px 0px 80px 0px', threshold: 0.02 }
+      { rootMargin: '0px 0px 100px 0px', threshold: 0.02 }
     );
 
     figures.forEach((fig) => revealObserver.observe(fig));
@@ -284,8 +303,6 @@
     lightboxImg.classList.remove('is-ready');
     lightboxImg.alt = `Photograph ${photo.id}`;
 
-    // Show already-cached grid image immediately so there is zero blank flash,
-    // then upgrade smoothly to the 2400px high-resolution image.
     const alreadyCachedFull = fullPreloadCache.has(photo.full);
     if (!alreadyCachedFull) {
       lightboxImg.src = photo.thumb;
@@ -308,7 +325,6 @@
       });
     });
 
-    // Preload neighbors for instant next/previous transitions
     preloadFull(photos[(normalized + 1) % photos.length]);
     preloadFull(photos[(normalized - 1 + photos.length) % photos.length]);
 
@@ -405,6 +421,7 @@
     const nextCol = getCollectionFromUrl();
     if (nextCol.slug !== activeCollection.slug) {
       activeCollection = nextCol;
+      setPageTitle(activeCollection);
       buildNavigation();
       renderGallery(true);
     }
@@ -424,7 +441,7 @@
   window.addEventListener('resize', () => {
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(() => {
-      if (window.innerWidth > 768 && document.body.classList.contains('menu-open')) {
+      if (window.innerWidth > 900 && document.body.classList.contains('menu-open')) {
         setMobileMenu(false);
       }
       renderGallery(false);
@@ -433,7 +450,7 @@
 
   /* Initial Boot */
   activeCollection = getCollectionFromUrl();
-  document.title = `${activeCollection.label} — Earth 616`;
+  setPageTitle(activeCollection);
   buildNavigation();
   renderGallery(true);
 
