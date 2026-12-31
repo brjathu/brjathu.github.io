@@ -151,5 +151,68 @@
     "height": 2400,
     "thumbWidth": 750,
     "thumbHeight": 1200
+  },
+  {
+    "id": "NYC_30-1",
+    "thumb": "photos/nyc_26/grid/NYC_30-1.webp?v=8dbd5bc8",
+    "full": "photos/nyc_26/full/NYC_30-1.webp?v=903077ce",
+    "width": 2400,
+    "height": 1740,
+    "thumbWidth": 1200,
+    "thumbHeight": 870
+  },
+  {
+    "id": "NYC_30-2",
+    "thumb": "photos/nyc_26/grid/NYC_30-2.webp?v=b5288ee6",
+    "full": "photos/nyc_26/full/NYC_30-2.webp?v=e95939f1",
+    "width": 1839,
+    "height": 2400,
+    "thumbWidth": 919,
+    "thumbHeight": 1200
+  },
+  {
+    "id": "NYC_30-3",
+    "thumb": "photos/nyc_26/grid/NYC_30-3.webp?v=fe8d5b09",
+    "full": "photos/nyc_26/full/NYC_30-3.webp?v=86e0d0ba",
+    "width": 2400,
+    "height": 1080,
+    "thumbWidth": 1200,
+    "thumbHeight": 540
+  },
+  {
+    "id": "NYC_30-4",
+    "thumb": "photos/nyc_26/grid/NYC_30-4.webp?v=f74c0acd",
+    "full": "photos/nyc_26/full/NYC_30-4.webp?v=c294ceed",
+    "width": 1690,
+    "height": 2400,
+    "thumbWidth": 845,
+    "thumbHeight": 1200
+  },
+  {
+    "id": "NYC_30-5",
+    "thumb": "photos/nyc_26/grid/NYC_30-5.webp?v=9f2333f1",
+    "full": "photos/nyc_26/full/NYC_30-5.webp?v=12ed0dd6",
+    "width": 2400,
+    "height": 1600,
+    "thumbWidth": 1200,
+    "thumbHeight": 800
+  },
+  {
+    "id": "NYC_30-6",
+    "thumb": "photos/nyc_26/grid/NYC_30-6.webp?v=cbe8cdd1",
+    "full": "photos/nyc_26/full/NYC_30-6.webp?v=3e85dd26",
+    "width": 1600,
+    "height": 2400,
+    "thumbWidth": 800,
+    "thumbHeight": 1200
+  },
+  {
+    "id": "NYC_30-7",
+    "thumb": "photos/nyc_26/grid/NYC_30-7.webp?v=76f7b29e",
+    "full": "photos/nyc_26/full/NYC_30-7.webp?v=2d117a35",
+    "width": 2220,
+    "height": 1331,
+    "thumbWidth": 1200,
+    "thumbHeight": 719
   }
 ]
